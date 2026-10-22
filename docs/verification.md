@@ -2,7 +2,7 @@
 
 ## Automated checks
 
-`npm run check` runs HTML validation, repository formatting, production compilation, and Playwright tests against the production preview. Browser tests cover Chromium and WebKit, invitation navigation using Enter, back navigation, pause/resume state, replay, JavaScript errors, live reduced-motion changes, and a JavaScript-disabled gift page. Layouts at 320, 390, 768, and 1440 CSS pixels are checked for horizontal overflow and axe accessibility violations.
+`npm run check` runs HTML validation, repository formatting, production compilation, and Playwright tests against the production preview. Browser tests cover Chromium and WebKit, invitation navigation using Enter, back navigation, pause/resume state, replay after completed blooms (running and paused), JavaScript errors, live reduced-motion changes, and a JavaScript-disabled gift page. Layouts at 320, 390, 768, and 1440 CSS pixels are checked for horizontal overflow and axe accessibility violations.
 
 Axe catches a useful subset of accessibility problems; it cannot establish complete accessibility or assess the emotional quality of the experience. WebKit automation is useful Safari-engine coverage, but does not replace a real iPhone or macOS Safari check.
 
@@ -26,3 +26,7 @@ Use current Chromium, Firefox, and Safari. Automated coverage is Chromium and We
 ## Latest verification � 2026-10-22
 
 HTML validation, formatting, and production build passed. All 14 Playwright cases passed across Chromium and WebKit, including axe scans at four viewport widths. Desktop and mobile screenshots were inspected, including a 320px invitation and a reduced-motion bouquet. An initial clipping defect was corrected by scaling artwork to its container. Physical device, screen reader, and Firefox checks were not performed.
+
+## Replay regression — 2026-10-22
+
+The original replay only reset currently active animations, so completed one-shot growth effects did not restart. Regression cases finish the initial growth effects, replay twice, and verify that stems shrink and growth animations restart in both running and paused states while keyboard focus stays on Replay. All 18 Chromium/WebKit cases pass after the fix. The naturally completed bloom was also replayed and inspected at desktop and mobile widths. Physical-device testing remains unverified.

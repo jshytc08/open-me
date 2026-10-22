@@ -18,10 +18,11 @@ if (garden && controls && pause && replay) {
     pause.textContent = paused ? "Resume flowers" : "Pause flowers";
   });
   replay.addEventListener("click", () => {
-    garden.getAnimations({ subtree: true }).forEach((animation) => {
-      animation.currentTime = 0;
-    });
-    garden.classList.remove("is-paused");
+    // Completed one-shot animations no longer appear in getAnimations().
+    // Flush the reset style so every CSS animation is recreated on replay.
+    garden.classList.add("is-restarting");
+    void garden.offsetWidth;
+    garden.classList.remove("is-restarting", "is-paused");
     pause.setAttribute("aria-pressed", "false");
     pause.textContent = "Pause flowers";
   });

@@ -84,3 +84,49 @@ test("gift stays visible without JavaScript", async ({ browser }) => {
   await expect(page.getByRole("button")).toHaveCount(0);
   await context.close();
 });
+
+for (const paused of [false, true]) {
+  test(`replay restarts a completed bloom${paused ? " while paused" : ""}`, async ({
+    page,
+  }) => {
+    await page.goto("/flower.html");
+    const stem = page.locator(".flower--1 .flower__line");
+    const replay = page.getByRole("button", { name: "Replay bloom" });
+
+    // Finish one-shot effects as the browser would after the initial bloom.
+    // They stop affecting the artwork and disappear from getAnimations().
+    const completeBloom = () =>
+      page.locator(".garden").evaluate(async (garden) => {
+        for (const animation of garden.getAnimations({ subtree: true })) {
+          if (animation.effect.getComputedTiming().iterations !== Infinity) {
+            animation.finish();
+          }
+        }
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+      });
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await completeBloom();
+      const fullHeight = await stem.evaluate((el) =>
+        parseFloat(getComputedStyle(el).height),
+      );
+      if (paused)
+        await page.getByRole("button", { name: "Pause flowers" }).click();
+      await replay.focus();
+      await page.keyboard.press("Enter");
+      await expect(replay).toBeFocused();
+      await expect(page.locator("#pause")).toHaveAttribute(
+        "aria-pressed",
+        "false",
+      );
+      const restarted = await stem.evaluate((el) => ({
+        height: parseFloat(getComputedStyle(el).height),
+        growing: el
+          .getAnimations()
+          .some((animation) => animation.animationName === "grow-flower-tree"),
+      }));
+      expect(restarted.growing).toBe(true);
+      expect(restarted.height).toBeLessThan(fullHeight * 0.25);
+    }
+  });
+}

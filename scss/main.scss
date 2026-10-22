@@ -1374,3 +1374,9 @@
 .garden.is-paused * {
   animation-play-state: paused !important;
 }
+
+.garden.is-restarting *,
+.garden.is-restarting *::before,
+.garden.is-restarting *::after {
+  animation: none !important;
+}

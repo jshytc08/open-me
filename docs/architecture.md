@@ -13,7 +13,7 @@ This app is deliberately a static, two-page gift. HTML owns content and navigati
 
 The flower garden clips artwork inside its own visual frame, while page content can scroll normally. Container-relative units scale the bouquet to the garden width; page breakpoints adjust the artwork for small screens. Preserve the existing transform hierarchy when adjusting stems or leaves.
 
-Pause uses a garden class and `animation-play-state`. Replay resets the current time of the garden's existing Web Animations objects, preserving focus and element identity. Reduced motion disables animations and hides unnecessary motion controls, including when the preference changes during a visit.
+Pause uses a garden class and `animation-play-state`. Replay briefly applies an `is-restarting` class that disables all garden animations, flushes layout, then removes the reset and paused classes. This recreates the full CSS animation sequence, including completed one-shot effects that are absent from `getAnimations()`, while preserving focus and element identity. Reduced motion disables animations and hides unnecessary motion controls, including when the preference changes during a visit.
 
 Vite compiles Sass and fingerprints bundled assets. Its [multi-page build documentation](https://vite.dev/guide/build#multi-page-app) explains the build structure. `dist/` is disposable output. Runtime assets are local; browser automation and build tools are development dependencies only.
 

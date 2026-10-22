@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fixed Replay bloom after the initial flowers finish growing, including replay while paused. Restart the full CSS animation sequence and retain keyboard focus.
+- Added completed-bloom regression coverage in Chromium and WebKit.
+
 ## 2.0.0 — 2026-10-22
 
 - Redesigned the invitation with warm stationery artwork, responsive typography, and a clear flower reveal link.
