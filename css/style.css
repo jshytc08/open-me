@@ -336,6 +336,12 @@ h1 em {
   }
 }
 @media (max-width: 540px) {
+  .site-header {
+    gap: 12px;
+  }
+  .wordmark {
+    font-size: 22px;
+  }
   .invitation {
     grid-template-columns: 1fr;
     gap: 48px;
