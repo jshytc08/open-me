@@ -29,11 +29,11 @@ npm run build
 npm run preview
 ```
 
-Deploy the contents of `dist/` to any static host. Both `index.html` and `flower.html` are build entries; relative asset paths support subdirectory hosting. No backend, account, environment variables, analytics, or external font service is required. Building does not publish anything.
+Deploy the contents of `dist/` to any static host. The invitation lives at `/` and the gift at `/flowers/`. Both directory indexes are build entries; relative asset paths support subdirectory hosting. The old `/flower.html` redirects to the gift, and explicit `index.html` URLs normalize to their directory when JavaScript is enabled. Configure the host to serve directory indexes (standard static hosting behavior). No backend, account, environment variables, analytics, or external font service is required. Building does not publish anything.
 
 ## Make it yours
 
-Edit the greeting in `index.html` and love note in `flower.html`. Keep page titles and descriptions consistent with your text. Shared visual styles live in `css/style.css`; the original flower artwork lives in `scss/main.scss`. `main.js` progressively adds flower controls. Keep any existing artwork attribution when adapting the project; the imported repository did not include a license or author attribution, so this update makes no new ownership or licensing claims.
+Edit the greeting in `index.html` and love note in `flowers/index.html`. Keep page titles and descriptions consistent with your text. Shared visual styles live in `css/style.css`; the original flower artwork lives in `scss/main.scss`. `main.js` progressively adds flower controls. Keep any existing artwork attribution when adapting the project; the imported repository did not include a license or author attribution, so this update makes no new ownership or licensing claims.
 
 ## Documentation
 

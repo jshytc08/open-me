@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added clean directory URLs (`/` and `/flowers/`), updated navigation, and retained legacy HTML links through redirects.
+
 - Fixed Replay bloom after the initial flowers finish growing, including replay while paused. Restart the full CSS animation sequence and retain keyboard focus.
 - Added completed-bloom regression coverage in Chromium and WebKit.
 

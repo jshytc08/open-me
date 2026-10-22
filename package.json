@@ -10,7 +10,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "lint": "html-validate index.html flower.html && prettier --check .",
+    "lint": "html-validate index.html flowers/index.html flower.html && prettier --check .",
     "format": "prettier --write .",
     "test": "playwright test",
     "check": "npm run lint && npm run build && npm test"

@@ -30,3 +30,7 @@ HTML validation, formatting, and production build passed. All 14 Playwright case
 ## Replay regression — 2026-10-22
 
 The original replay only reset currently active animations, so completed one-shot growth effects did not restart. Regression cases finish the initial growth effects, replay twice, and verify that stems shrink and growth animations restart in both running and paused states while keyboard focus stays on Replay. All 18 Chromium/WebKit cases pass after the fix. The naturally completed bloom was also replayed and inspected at desktop and mobile widths. Physical-device testing remains unverified.
+
+## Clean routes — 2026-10-22
+
+All 22 Chromium/WebKit cases passed, including clean-path navigation, direct reloads, legacy HTML redirects, query/fragment preservation, and the no-JavaScript legacy flower redirect. A separate static server verified the built app mounted under `/gift/`, including asset loading and navigation with no SPA fallback. The mobile flower layout was visually inspected after the route move.

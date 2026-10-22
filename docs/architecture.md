@@ -5,11 +5,13 @@ This app is deliberately a static, two-page gift. HTML owns content and navigati
 ## Source boundaries
 
 - `index.html`: invitation and local SVG stationery illustration. The illustration is decorative and hidden from assistive technology.
-- `flower.html`: love note and original flower markup. The artwork is exposed as one named image rather than hundreds of decorative elements.
+- `flowers/index.html`: love note and original flower markup. The artwork is exposed as one named image rather than hundreds of decorative elements.
 - `css/style.css`: shared typography, layout, stationery, controls, and responsive/reduced-motion overrides.
 - `scss/main.scss`: original procedural flower artwork. Edit this source rather than committing compiled copies.
 - `main.js`: pause/resume and replay. Controls start hidden and become available only when JavaScript initializes. Motion preferences apply in CSS even without JavaScript.
-- `vite.config.js`: both HTML build entries and relative asset base.
+- `flower.html`: compatibility redirect for old gift links, with a no-JavaScript fallback.
+- `canonical-path.js`: normalizes explicit index filenames to directory URLs and preserves queries and fragments in JavaScript redirects.
+- `vite.config.js`: invitation, gift, and legacy redirect build entries with a relative asset base.
 
 The flower garden clips artwork inside its own visual frame, while page content can scroll normally. Container-relative units scale the bouquet to the garden width; page breakpoints adjust the artwork for small screens. Preserve the existing transform hierarchy when adjusting stems or leaves.
 
@@ -20,3 +22,7 @@ Vite compiles Sass and fingerprints bundled assets. Its [multi-page build docume
 ## Scope
 
 Keep the affectionate copy generic unless the owner supplies personalization. New features should serve the short invitation-to-gift journey. Sharing integrations, tracking, accounts, and persistence require a separate product need.
+
+## Clean paths
+
+Use relative directory links: `./` for the invitation home, `flowers/` for the gift, and `../` to return from the gift. The resulting public URLs are `/` and `/flowers/`, or the same paths below a deployment subdirectory. Directory indexes let direct navigation and refresh work on ordinary static hosts without SPA rewrite rules. Old `/flower.html` links remain valid via the redirect entry. Without JavaScript, a meta refresh follows that legacy link; explicit `index.html` URLs remain usable but retain the filename. Production hosts may use server-side permanent redirects for the legacy URLs if desired.

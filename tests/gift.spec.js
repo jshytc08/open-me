@@ -12,7 +12,7 @@ test("gift journey works with keyboard and motion controls", async ({
   );
   await page.getByRole("link", { name: "Open your flowers" }).focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/flower.html$/);
+  await expect(page).toHaveURL(/\/flowers\/$/);
   const pause = page.locator("#pause");
   await pause.click();
   await expect(pause).toHaveAttribute("aria-pressed", "true");
@@ -33,14 +33,14 @@ test("gift journey works with keyboard and motion controls", async ({
       .evaluate((el) => getComputedStyle(el).animationPlayState),
   ).toBe("running");
   await page.getByRole("link", { name: "Back to your note" }).click();
-  await expect(page).toHaveURL(/index.html$/);
+  await expect(page).toHaveURL("http://127.0.0.1:4173/");
   expect(errors).toEqual([]);
 });
 
 for (const width of [320, 390, 768, 1440]) {
   test(`accessible layouts at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/", "/flower.html"]) {
+    for (const path of ["/", "/flowers/"]) {
       await page.goto(path);
       expect(
         await page.evaluate(
@@ -55,7 +55,7 @@ for (const width of [320, 390, 768, 1440]) {
 
 test("reduced motion responds to preference changes", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/flower.html");
+  await page.goto("/flowers/");
   await expect(
     page.getByRole("heading", { name: "For you. Always." }),
   ).toBeVisible();
@@ -76,7 +76,7 @@ test("reduced motion responds to preference changes", async ({ page }) => {
 test("gift stays visible without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:4173/flower.html");
+  await page.goto("http://127.0.0.1:4173/flowers/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(
     page.getByRole("img", { name: /glowing bouquet/ }),
@@ -89,7 +89,7 @@ for (const paused of [false, true]) {
   test(`replay restarts a completed bloom${paused ? " while paused" : ""}`, async ({
     page,
   }) => {
-    await page.goto("/flower.html");
+    await page.goto("/flowers/");
     const stem = page.locator(".flower--1 .flower__line");
     const replay = page.getByRole("button", { name: "Replay bloom" });
 
@@ -130,3 +130,33 @@ for (const paused of [false, true]) {
     }
   });
 }
+
+test("legacy URLs normalize to clean directory paths", async ({ page }) => {
+  for (const [oldPath, newPath] of [
+    ["/index.html", "/"],
+    ["/flower.html", "/flowers/"],
+    ["/flowers/index.html", "/flowers/"],
+    ["/flower.html?from=note#main", "/flowers/?from=note#main"],
+    ["/index.html?from=gift#main", "/?from=gift#main"],
+  ]) {
+    await page.goto(oldPath);
+    await expect(page).toHaveURL(`http://127.0.0.1:4173${newPath}`);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.reload();
+    await expect(page).toHaveURL(`http://127.0.0.1:4173${newPath}`);
+  }
+});
+
+test("legacy flower link works without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:4173/flower.html");
+    await expect(page).toHaveURL("http://127.0.0.1:4173/flowers/");
+    await expect(
+      page.getByRole("heading", { name: "For you. Always." }),
+    ).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});
