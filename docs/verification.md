@@ -34,3 +34,9 @@ The original replay only reset currently active animations, so completed one-sho
 ## Clean routes — 2026-10-22
 
 All 22 Chromium/WebKit cases passed, including clean-path navigation, direct reloads, legacy HTML redirects, query/fragment preservation, and the no-JavaScript legacy flower redirect. A separate static server verified the built app mounted under `/gift/`, including asset loading and navigation with no SPA fallback. The mobile flower layout was visually inspected after the route move.
+
+## GitHub Pages deployment regression — 2026-10-22
+
+The public Pages site served the repository root using legacy branch publishing. Its flower stylesheet was returned as `text/x-scss`, leaving stems at zero height despite the surrounding UI and controls loading. The new `npm run test:pages -- https://jshytc08.github.io/open-me/` reproduced that failure; checking the garden's accessible image alone had missed it.
+
+All 22 Chromium/WebKit cases and the new local Pages smoke check pass against the compiled build. The smoke check serves `dist/` under `/open-me/` without Vite or SPA fallbacks, checks actual stem geometry and stylesheet types, and exercises navigation, reload, pause/resume, completed-bloom replay, reduced motion, mobile layout, and JavaScript-disabled artwork. After publishing, the workflow runs the same smoke check against its live deployment URL. Changing the repository Pages source to GitHub Actions is required for the workflow to serve the compiled artifact.

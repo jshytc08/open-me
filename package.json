@@ -13,7 +13,8 @@
     "lint": "html-validate index.html flowers/index.html flower.html && prettier --check .",
     "format": "prettier --write .",
     "test": "playwright test",
-    "check": "npm run lint && npm run build && npm test"
+    "check": "npm run lint && npm run build && npm test && npm run test:pages",
+    "test:pages": "node scripts/check-pages.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

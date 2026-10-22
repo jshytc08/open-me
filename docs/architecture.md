@@ -26,3 +26,9 @@ Keep the affectionate copy generic unless the owner supplies personalization. Ne
 ## Clean paths
 
 Use relative directory links: `./` for the invitation home, `flowers/` for the gift, and `../` to return from the gift. The resulting public URLs are `/` and `/flowers/`, or the same paths below a deployment subdirectory. Directory indexes let direct navigation and refresh work on ordinary static hosts without SPA rewrite rules. Old `/flower.html` links remain valid via the redirect entry. Without JavaScript, a meta refresh follows that legacy link; explicit `index.html` URLs remain usable but retain the filename. Production hosts may use server-side permanent redirects for the legacy URLs if desired.
+
+## GitHub Pages deployment
+
+`.github/workflows/verify.yml` verifies the production build before uploading `dist/` as a Pages artifact. Its deployment job runs only for the default branch and uses the `github-pages` environment with scoped Pages/OIDC permissions. Repository Pages settings must select GitHub Actions; the legacy source publishes raw HTML and Sass without Vite compilation.
+
+`scripts/check-pages.js` checks the actual rendered flower geometry, compiled stylesheet types, navigation, direct reloads, completed-bloom replay, pause/resume, reduced motion, mobile overflow, and JavaScript-disabled artwork. Without an argument it serves `dist/` under `/open-me/` with a plain static file server. With a URL argument it checks the live website. This catches a missing artwork stylesheet that merely checking the garden container's accessible label would miss.
