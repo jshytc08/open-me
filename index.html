@@ -1,29 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" href="img/flowers.png" type="image/x-icon">
-    <title>Open me!</title>
-</head>
-<body>
-    <div class="greetings">
-        <span>HI</span>
-        <span>L</span>
-        <span>O</span>
-        <span>V</span>
-        <span>E</span>
-    </div>
-    <div class="description">
-        <span>I love you, here some flowers for you.</span>
-    </div>
-    <div class="button">
-        <button>
-            <a href="flower.html">Click me!</a>
-        </button>
-        
-    </div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101f1d" />
+    <meta
+      name="description"
+      content="A little love note, a quiet moment, and flowers that bloom just for you."
+    />
+    <link rel="icon" href="img/flowers.png" type="image/png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Open me — a little something for you</title>
+  </head>
+  <body class="invitation-page">
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="Open me home"
+        >open me<span aria-hidden="true"> ✳</span></a
+      ><span class="edition">A LITTLE GESTURE, A LOT OF LOVE</span>
+    </header>
+    <main class="invitation" id="main">
+      <div class="note-art" aria-hidden="true">
+        <div class="note-paper">
+          <span>Just because.</span
+          ><svg viewBox="0 0 180 230" fill="none">
+            <path
+              d="M90 215C90 170 78 120 94 70M88 170C48 165 45 140 45 140C73 137 89 154 88 170ZM88 142C122 140 136 111 136 111C104 111 91 128 88 142Z"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <g stroke="currentColor" stroke-width="2">
+              <ellipse cx="94" cy="54" rx="13" ry="25" />
+              <ellipse
+                cx="94"
+                cy="54"
+                rx="13"
+                ry="25"
+                transform="rotate(60 94 54)"
+              />
+              <ellipse
+                cx="94"
+                cy="54"
+                rx="13"
+                ry="25"
+                transform="rotate(120 94 54)"
+              />
+            </g>
+            <circle cx="94" cy="54" r="8" fill="#d4ac68" /></svg
+          ><span class="paper-signoff">a little something for you</span>
+        </div>
+        <div class="envelope-flap"></div>
+        <span class="seal">♡</span>
+      </div>
+      <section class="invitation-copy" aria-labelledby="greeting">
+        <p class="eyebrow">SPECIAL DELIVERY · JUST FOR YOU</p>
+        <h1 id="greeting">
+          Hi, love.<br />I brought you<br /><em>something.</em>
+        </h1>
+        <p class="intro">
+          A little reminder that you make my world<br class="wide-only" />
+          a more beautiful place.
+        </p>
+        <a class="primary-link" href="flower.html"
+          >Open your flowers <span aria-hidden="true">↗</span></a
+        >
+        <p class="small-note">No occasion needed. Just you.</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>A small moment, made with love.</span
+      ><span aria-hidden="true">01 / THE INVITATION</span>
+    </footer>
+  </body>
 </html>

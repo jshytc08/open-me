@@ -1,70 +1,393 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;1,900&display=swap');
-*{
-    font-family: 'Poppins',cursive;
+:root {
+  color-scheme: dark;
+  --ink: #f1eee5;
+  --muted: #b8c4b9;
+  --accent: #e5bd80;
+  --background: #101f1d;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
-body{
-    color: azure;
-    width: 100%;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 25% 55%, #203b32 0, transparent 55%),
+    var(--background);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: inherit;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 6px;
+}
+.site-header,
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 6vw;
+  position: relative;
+  z-index: 2;
+}
+.site-header {
+  min-height: 112px;
+  border-bottom: 1px solid #c9d4b51f;
+}
+.wordmark {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  letter-spacing: -1px;
+  padding-block: 12px;
+}
+.wordmark span {
+  color: var(--accent);
+  margin-left: 5px;
+}
+.edition,
+.eyebrow,
+.site-footer {
+  font-size: 10px;
+  letter-spacing: 2px;
+  line-height: 1.6;
+}
+.edition {
+  color: var(--muted);
+}
+.site-footer {
+  min-height: 82px;
+  margin-top: auto;
+  color: var(--muted);
+  letter-spacing: 1px;
+  border-top: 1px solid #c9d4b51f;
+}
+.invitation {
+  width: min(1120px, 88%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 9%;
+  padding: 72px 0 85px;
+}
+.eyebrow {
+  color: var(--accent);
+  margin: 0 0 24px;
+}
+h1 {
+  font:
+    normal clamp(52px, 5.9vw, 84px)/1.06 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -3px;
+  margin: 0;
+}
+h1 em {
+  font-weight: normal;
+  color: #d7c6a4;
+}
+.intro {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin: 26px 0 32px;
+}
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 42px;
+  padding: 20px 25px;
+  background: var(--accent);
+  color: #19251c;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.primary-link:hover {
+  background: #f3d6a7;
+  transform: translateY(-2px);
+}
+.small-note {
+  font:
+    italic 14px/1.6 Georgia,
+    serif;
+  color: var(--muted);
+  margin-top: 21px;
+}
+.note-art {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  aspect-ratio: 0.92;
+  justify-self: center;
+  transform: rotate(-7deg);
+}
+.note-art::before {
+  content: "";
+  position: absolute;
+  inset: 28% -5% -4%;
+  background: #0a15134d;
+  filter: blur(30px);
+  transform: rotate(10deg);
+}
+.note-paper {
+  position: absolute;
+  inset: 0 8% 8%;
+  background: #ede4d1;
+  color: #315846;
+  padding: 32px 20px;
+  text-align: center;
+  box-shadow: 0 0 0 1px #fff3 inset;
+}
+.note-paper > span:first-child {
+  font:
+    italic 27px Georgia,
+    serif;
+}
+.note-paper svg {
+  width: 66%;
+  height: 70%;
+  display: block;
+  margin: 8px auto;
+}
+.paper-signoff {
+  font:
+    italic 12px Georgia,
+    serif;
+}
+.envelope-flap {
+  position: absolute;
+  inset: 48% 0 0;
+  background: #d7c8a9;
+  clip-path: polygon(0 0, 50% 43%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 0 0 4px 4px;
+}
+.envelope-flap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e0d2b8;
+  clip-path: polygon(0 100%, 50% 35%, 100% 100%);
+}
+.seal {
+  position: absolute;
+  left: 43%;
+  top: 67%;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #875145;
+  color: #f0d6bc;
+  font:
+    28px Georgia,
+    serif;
+  box-shadow:
+    0 3px 7px #0003,
+    inset 0 0 0 5px #945c4c;
+  transform: rotate(7deg);
+}
+.back-link {
+  color: var(--muted);
+  font-size: 13px;
+  padding-block: 14px;
+}
+.back-link:hover {
+  color: var(--ink);
+}
+.gift {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  width: min(1280px, 88%);
+  margin: auto;
+  min-height: 610px;
+}
+.gift-copy {
+  position: relative;
+  z-index: 1;
+  padding: 52px 0;
+}
+.gift h1 {
+  font-size: clamp(65px, 7vw, 100px);
+}
+.gift .intro {
+  max-width: 370px;
+}
+.gift-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+[hidden] {
+  display: none !important;
+}
+.gift-controls button {
+  color: var(--ink);
+  background: #ffffff08;
+  border: 1px solid #a9bcb456;
+  border-radius: 4px;
+  min-height: 46px;
+  padding: 12px 17px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.gift-controls button:hover {
+  background: #ffffff18;
+  border-color: var(--accent);
+}
+.garden {
+  position: relative;
+  width: 100%;
+  height: 610px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  border-radius: 50% 50% 4px 4px;
+  --dark-color: #101f1d;
+}
+.garden .night {
+  opacity: 0.6;
+}
+.garden .flowers {
+  transform: scale(0.72);
+  width: 0;
+}
+@media (min-width: 1500px) {
+  .garden .flowers {
+    transform: scale(0.58);
+  }
+}
+@media (max-width: 800px) {
+  .site-header {
+    min-height: 84px;
+  }
+  .edition {
+    display: none;
+  }
+  .invitation {
+    gap: 45px;
+    padding-block: 52px;
+  }
+  h1 {
+    font-size: clamp(44px, 7vw, 60px);
+    letter-spacing: -2px;
+  }
+  .note-paper {
+    padding: 22px 10px;
+  }
+  .note-paper > span:first-child {
+    font-size: 21px;
+  }
+  .paper-signoff {
+    font-size: 10px;
+  }
+  .seal {
+    width: 40px;
+    height: 40px;
+  }
+  .gift {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .gift-copy {
+    padding: 44px 0 0;
+  }
+  .gift .intro {
+    margin-inline: auto;
+  }
+  .gift-controls {
     justify-content: center;
-    background-color: black;
+  }
+  .garden {
+    height: 520px;
+    margin-top: 16px;
+  }
+  .garden .flowers {
+    transform: scale(0.72);
+  }
 }
-.greetings{
-    font-size: 6rem;
-    font-weight: 900;
+@media (max-width: 540px) {
+  .invitation {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    text-align: center;
+    padding: 42px 0;
+  }
+  .note-art {
+    width: 230px;
+  }
+  h1 {
+    font-size: 54px;
+  }
+  .intro {
+    font-size: 14px;
+  }
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.8px;
+  }
+  .site-footer {
+    font-size: 9px;
+    min-height: 80px;
+  }
+  .site-footer > span:last-child {
+    display: none;
+  }
+  .back-link {
+    font-size: 12px;
+  }
+  .gift h1 {
+    font-size: 64px;
+  }
+  .garden {
+    height: 420px;
+  }
+  .garden .flowers {
+    transform: scale(1);
+  }
+  .wide-only {
+    display: none;
+  }
 }
-.greetings > span{
-    animation: glow 2.5s ease-in-out infinite;
-}
-@keyframes glow{
-    0%, 100%{
-        color: #fff;
-        text-shadow: 0 0 12px #39c6d6, 0 0 50px #39c6d6, 0 0 100px #39c6d6;
-    }
-    10%, 90%{
-        color: #111;
-        text-shadow: none;
-    }
-}
-.greetings > span:nth-child(2){
-    animation-delay: .2s ;
-}
-.greetings > span:nth-child(3){
-    animation-delay: .4s ;
-}
-.greetings > span:nth-child(4){
-    animation-delay: .6s;
-}
-.greetings > span:nth-child(5){
-    animation-delay: .8s;
-}
-
-.description{
-    font-size: 1.5rem;
-    margin-bottom: 20px;
-}
-
-.button a{
-    text-decoration: none;
-    font-size: 1rem;
-    color: #111;
-}
-
-@media screen and (max-width:574px){
-    .greetings{
-        display: block;
-        font-size: 3rem;
-        font-weight: 500;
-        text-align: center;
-    }
-    .description{
-        font-size: 1rem;
-    }
-    
-    .button a{
-        font-size: .5rem;
-    }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+  .garden *,
+  .garden *::before,
+  .garden *::after {
+    animation: none !important;
+  }
 }

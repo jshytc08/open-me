@@ -1,0 +1,28 @@
+# Verification and accessibility
+
+## Automated checks
+
+`npm run check` runs HTML validation, repository formatting, production compilation, and Playwright tests against the production preview. Browser tests cover Chromium and WebKit, invitation navigation using Enter, back navigation, pause/resume state, replay, JavaScript errors, live reduced-motion changes, and a JavaScript-disabled gift page. Layouts at 320, 390, 768, and 1440 CSS pixels are checked for horizontal overflow and axe accessibility violations.
+
+Axe catches a useful subset of accessibility problems; it cannot establish complete accessibility or assess the emotional quality of the experience. WebKit automation is useful Safari-engine coverage, but does not replace a real iPhone or macOS Safari check.
+
+## Manual acceptance checks
+
+For changes to either page:
+
+1. Inspect both pages at phone and desktop widths, including short landscape windows and zoomed text. Content and controls must remain reachable by scrolling.
+2. Tab through links and buttons. Focus must be clearly visible, labels understandable, and Enter/Space work according to native control behavior.
+3. Open the gift, pause, resume, and replay. Pausing should stop the artwork; replay should restart the bloom without moving keyboard focus.
+4. Enable reduced motion before loading and during a visit. The bouquet and message must remain visible with no animation.
+5. Disable JavaScript. The invitation link and gift artwork must still work; inert controls must remain hidden.
+6. Check the console and network for errors and missing assets. Preview production output rather than relying solely on the development server.
+
+The garden has one accessible image description. Text remains separate from artwork, native links handle navigation, and native buttons expose pause state with `aria-pressed`. System fonts avoid external font requests. All interactive controls have visible focus indicators and generous touch targets.
+
+## Supported baseline
+
+Use current Chromium, Firefox, and Safari. Automated coverage is Chromium and WebKit; Firefox and physical devices need manual follow-up when available. This project requires no user data and stores nothing in the browser.
+
+## Latest verification � 2026-10-22
+
+HTML validation, formatting, and production build passed. All 14 Playwright cases passed across Chromium and WebKit, including axe scans at four viewport widths. Desktop and mobile screenshots were inspected, including a 320px invitation and a reduced-motion bouquet. An initial clipping defect was corrected by scaling artwork to its container. Physical device, screen reader, and Firefox checks were not performed.
